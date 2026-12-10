@@ -1,4 +1,4 @@
-"""
+/"""
 Backend for the RubUp-style Telegram Mini App.
 Games: Mines, Upgrade (crash-style double-or-nothing), Slots.
 Virtual currency only ("stars") — no real-money logic included.
@@ -13,14 +13,22 @@ import uuid
 from urllib.parse import parse_qsl
 
 from fastapi import FastAPI, HTTPException, Header
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-BOT_TOKEN = "PASTE_YOUR_BOT_TOKEN_HERE"  # same token as in bot.py
+BOT_TOKEN = "8606004652:AAGDWrP7KwyE_60afNe4VXTYZi6gO0DUjQY"  # same token as in bot.py
 START_BALANCE = 10_000
 DB_PATH = "rubup.db"
 
 app = FastAPI()
+from fastapi.staticfiles import StaticFiles
+app.mount("/static", StaticFiles(directory="."), name="static")
+
+@app.get("/")
+def read_index():
+    return FileResponse("index.html")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
