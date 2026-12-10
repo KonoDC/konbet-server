@@ -1,4 +1,4 @@
-/"""
+"""
 Backend for the RubUp-style Telegram Mini App.
 Games: Mines, Upgrade (crash-style double-or-nothing), Slots.
 Virtual currency only ("stars") — no real-money logic included.
